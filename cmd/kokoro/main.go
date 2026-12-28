@@ -18,7 +18,6 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 	"time"
 
@@ -28,9 +27,6 @@ import (
 	"github.com/ahmedtd/ml/toolbox/accel"
 	"github.com/ahmedtd/ml/toolbox/simdops"
 )
-
-// paragraphRE matches what's between paragraphs.
-var paragraphRE = regexp.MustCompile(`\n\s*\n`)
 
 func main() {
 	log.SetFlags(0)
@@ -68,7 +64,7 @@ func main() {
 // read finds how to pronounce each paragraph of a text, which may be phonemes
 // already.
 func read(text string, phonemes bool, taggerName, guesserName string) ([][]g2p.Token, error) {
-	paragraphs := paragraphRE.Split(text, -1)
+	paragraphs := g2p.Paragraphs(text)
 	var out [][]g2p.Token
 	if phonemes {
 		for _, p := range paragraphs {
@@ -89,22 +85,11 @@ func read(text string, phonemes bool, taggerName, guesserName string) ([][]g2p.T
 	if err != nil {
 		return nil, err
 	}
-	// These are so small that a GPU doesn't help.
-	acc := &simdops.Accelerator{}
-	tagger, err := g2p.OpenTagger(acc, taggerDir)
+	g, closeG2P, err := g2p.Open(&simdops.Accelerator{}, taggerDir, guesserDir)
 	if err != nil {
 		return nil, err
 	}
-	defer tagger.Close()
-	guesser, err := g2p.OpenGuesser(acc, guesserDir)
-	if err != nil {
-		return nil, err
-	}
-	defer guesser.Close()
-	g, err := g2p.New(tagger, guesser)
-	if err != nil {
-		return nil, err
-	}
+	defer closeG2P()
 	loaded := time.Now()
 	words := 0
 	for _, p := range paragraphs {

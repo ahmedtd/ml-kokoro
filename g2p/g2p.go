@@ -13,6 +13,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/ahmedtd/ml/toolbox"
 	"github.com/dlclark/regexp2"
 )
 
@@ -55,6 +56,31 @@ func New(tagger Tagger, guesser Guesser) (*G2P, error) {
 		return nil, err
 	}
 	return &G2P{tagger, guesser, lex}, nil
+}
+
+// Open returns a G2P that uses the models in two directories: see OpenTagger
+// and OpenGuesser.  They're so small that a GPU doesn't help.  The function it
+// returns frees them.
+func Open(acc toolbox.Accelerator, taggerDir, guesserDir string) (*G2P, func(), error) {
+	tagger, err := OpenTagger(acc, taggerDir)
+	if err != nil {
+		return nil, nil, err
+	}
+	guesser, err := OpenGuesser(acc, guesserDir)
+	if err != nil {
+		tagger.Close()
+		return nil, nil, err
+	}
+	closeAll := func() {
+		tagger.Close()
+		guesser.Close()
+	}
+	g, err := New(tagger, guesser)
+	if err != nil {
+		closeAll()
+		return nil, nil, err
+	}
+	return g, closeAll, nil
 }
 
 // token is a Token being worked on, or a part of one.
@@ -119,6 +145,25 @@ func (g *G2P) Convert(text string) ([]Token, error) {
 		out[i].Phonemes = strings.NewReplacer("ɾ", "T", "ʔ", "t").Replace(out[i].Phonemes)
 	}
 	return out, nil
+}
+
+// Paragraphs splits a text at its empty lines.
+func Paragraphs(text string) []string {
+	return paragraphRE.Split(strings.TrimSpace(text), -1)
+}
+
+var paragraphRE = regexp.MustCompile(`\n\s*\n`)
+
+// Text returns the text of tokens.
+func Text(tokens []Token) string {
+	var b strings.Builder
+	for _, t := range tokens {
+		b.WriteString(t.Text)
+		if t.Space {
+			b.WriteByte(' ')
+		}
+	}
+	return strings.TrimSpace(b.String())
 }
 
 // Phonemes returns the phonemes of tokens, as Kokoro speaks them.

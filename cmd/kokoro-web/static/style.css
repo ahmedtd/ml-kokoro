@@ -1,0 +1,25 @@
+:root { color-scheme: light dark; --accent: light-dark(#1f5fbf, #8ab4f8); --line: color-mix(in srgb, GrayText 60%, transparent); }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: Canvas; color: CanvasText; }
+#root:not(:has(main)) { padding: 24px; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 24px; margin: 0 0 16px; }
+p { margin: 0; }
+textarea { display: block; width: 100%; margin: 4px 0 16px; padding: 12px; font: inherit; resize: vertical;
+           border: 1px solid var(--line); border-radius: 6px; background: Field; color: FieldText; }
+button, select { font: inherit; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px;
+                 background: color-mix(in srgb, Canvas 92%, CanvasText); color: inherit; }
+button:hover:enabled { background: color-mix(in srgb, Canvas 84%, CanvasText); }
+button:disabled { opacity: 0.4; }
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-variant-numeric: tabular-nums; }
+.controls input { width: 180px; height: 40px; margin: 0; accent-color: var(--accent); }
+/* Wide enough for either label, so that it doesn't move. */
+button.primary { min-width: 96px; margin-left: auto; border-color: transparent; background: var(--accent); color: light-dark(#fff, #111); }
+button.primary:hover:enabled { background: color-mix(in srgb, var(--accent) 88%, CanvasText); }
+.error { margin-top: 16px; color: light-dark(#b3261e, #f2b8b5); }
+.status { display: flex; align-items: center; justify-content: space-between; min-height: 40px; margin: 16px 0 8px; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { padding: 12px; border-radius: 6px; overflow-wrap: anywhere; }
+li.current { background: color-mix(in srgb, var(--accent) 14%, Canvas); }
+.phonemes { color: color-mix(in srgb, CanvasText 70%, Canvas); font-size: 15px; }

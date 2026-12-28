@@ -10,6 +10,10 @@ WebGPU or the CPU.
     hf download PeterReid/graphemes_to_phonemes_en_us
     go run ./cmd/kokoro -o hello.wav 'Hello world!'
 
+Or try it in a browser, at <http://localhost:8080>:
+
+    go run ./cmd/kokoro-web
+
 Package `g2p` converts American English text to the phonemes that the model
 speaks. It's a port of [misaki](https://github.com/hexgrad/misaki), which the
 reference implementation uses, and of what misaki uses: the tokenizer and
