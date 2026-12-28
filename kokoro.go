@@ -1,10 +1,9 @@
 // Package kokoro runs Kokoro, a small open-weights text-to-speech model
 // (https://github.com/hexgrad/kokoro), on github.com/ahmedtd/ml.
 //
-// It speaks phonemes, not text: they're in the International Phonetic
-// Alphabet, with the additions of the misaki library
-// (https://github.com/hexgrad/misaki), which the reference implementation
-// converts text with.
+// It speaks phonemes, which package g2p converts English text to.  They're in
+// the International Phonetic Alphabet, with the additions of the misaki library
+// (https://github.com/hexgrad/misaki).
 package kokoro
 
 import (
