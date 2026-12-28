@@ -16,3 +16,9 @@ reference implementation does with
 if the model is in the Hugging Face cache or `$KOKORO_DIR`. Set
 `GOLDEN_VULKAN=1` to include Vulkan. `testdata/generate.py` made the reference
 values.
+
+## License
+
+Apache 2.0; see [LICENSE](LICENSE). This is a port of
+[hexgrad/kokoro](https://github.com/hexgrad/kokoro), which adapts parts of
+[StyleTTS 2](https://github.com/yl4579/StyleTTS2); see [NOTICE](NOTICE).
